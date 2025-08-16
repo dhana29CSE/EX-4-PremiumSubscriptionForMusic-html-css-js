@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Streaming App - Subscription</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #8c13b5, #0e1111);
+        margin: 0;
+        color: white;
+    }
+    header {
+        text-align: center;
+        padding: 30px 15px 5px;
+    }
+    header h1 {
+        font-size: 2.3rem;
+        margin: 0;
+    }
+    header p {
+        font-size: 1rem;
+        opacity: 0.85;
+    }
+    form {
+        max-width: 480px;
+        margin: 20px auto;
+        padding: 20px;
+    }
+    label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 500;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        background: rgba(255,255,255,0.9);
+        color: #111;
+    }
+    input:focus, select:focus {
+        outline: 2px solid #73149f;
+        background: #fff;
+    }
+    .btn {
+        width: 100%;
+        background: #8d16c5;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 18px;
+        font-weight: bold;
+    }
+    .btn:hover {
+        background: #a430e3;
+    }
+    /* Popup */
+    .popup {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    .popup-content {
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        text-align: center;
+        max-width: 300px;
+        color: #111;
+    }
+    .popup-content h3 {
+        color: #aa0dd5;
+        margin: 0 0 8px;
+    }
+    .popup-content button {
+        margin-top: 12px;
+        background: #8f1db9;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .popup-content button:hover {
+        background: #7c18a3;
+    }
+    footer{
+        padding: 10px;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>🎶 Join Premium Music</h1>
+    <p>Unlimited skips, offline mode, and ad-free listening</p>
+</header>
+<form onsubmit="return validate_form()">
+    <label>First Name:</label>
+    <input type="text" id="fname" required>
+
+    <label>Last Name:</label>
+    <input type="text" id="lname" required>
+
+    <label>Email Address:</label>
+    <input type="email" id="email" required>
+
+    <label>Password:</label>
+    <input type="password" id="password" required>
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword" required>
+
+    <label>Choose Subscription Plan:</label>
+    <select id="plan">
+        <option>Monthly - ₹199</option>
+        <option>Yearly - ₹1999</option>
+    </select>
+    <label>Payment Method:</label>
+    <select id="paymentMethod">
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>UPI</option>
+    </select>
+    <label>Card Number (if applicable):</label>
+    <input type="text" id="creditCard">
+    <label>Phone Number:</label>
+    <input type="text" id="phone" required>
+    <button type="submit" class="btn">Subscribe Now</button>
+</form>
+<div class="popup" id="thankYouPopup">
+    <div class="popup-content">
+        <h3>🎵 Thank You!</h3>
+        <p>Your subscription is now active. Enjoy unlimited music!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+<script>
+    function validate_form() {
+        let namePattern = /^[A-Za-z\s]+$/;
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let phonePattern = /^\d{10}$/;
+        let passwordPattern = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+        let fname = document.getElementById("fname").value.trim();
+        let lname = document.getElementById("lname").value.trim();
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+
+        if (!namePattern.test(fname)) {
+            alert("First name must contain only letters and spaces.");
+            return false;
+        }
+        if (!namePattern.test(lname)) {
+            alert("Last name must contain only letters and spaces.");
+            return false;
+        }
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address.");
+            return false;
+        }
+        if (!phonePattern.test(phone)) {
+            alert("Phone number must be 10 digits.");
+            return false;
+        }
+        if (!passwordPattern.test(password)) {
+            alert("Password must be at least 8 characters, with letters and numbers.");
+            return false;
+        }
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return false;
+        }
+        document.getElementById("thankYouPopup").style.display = "flex";
+        return false;
+    }
+    function closePopup() {
+        document.getElementById("thankYouPopup").style.display = "none";
+    }
+</script>
+</body>
+<footer>
+   <center><p>2025 All Rights Reserved</p></center> 
+</footer>
+</html>
